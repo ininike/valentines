@@ -218,10 +218,9 @@
     <p class="subtitle">Best day ever 😭💖</p>
     
     <div class="gif-container">
-        <video id="guitarVideo" width="100%" controls style="border-radius: 15px;">
-            <source src="guitarvid.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
+        <div class="media-container">
+    <div id="player"></div> 
+</div>
     </div>
 
     <p style="font-size: 1.2rem; color: #ff0a54; font-family: 'Dancing Script', cursive; font-weight: 600; margin-bottom: 15px;">
@@ -369,34 +368,53 @@
                 }, index * 2); // Faster dispersal
             });
         }
-        const guitarVid = document.getElementById('guitarVideo');
-const restartBtn = document.getElementById('restartBtn');
+       // 1. Load the YouTube IFrame Player API code asynchronously.
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+var firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
-// Logic for when the video starts playing
-guitarVid.onplay = () => {
-    musicYes.pause(); // Stop the celebration music
-};
+var player;
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+        height: '250',
+        width: '100%',
+        videoId: '6SgOAR3Y-n8', // Replace this with your actual YouTube ID
+        playerVars: {
+            'playsinline': 1,
+            'modestbranding': 1,
+            'rel': 0
+        },
+        events: {
+            'onStateChange': onPlayerStateChange
+        }
+    });
+}
 
-// Logic for when the video is paused manually
-guitarVid.onpause = () => {
-    // Only resume if the video hasn't finished yet
-    if (!guitarVid.ended) {
+// 2. The API calls this function when the player's state changes.
+function onPlayerStateChange(event) {
+    // Video is playing (State 1)
+    if (event.data == YT.PlayerState.PLAYING) {
+        musicYes.pause();
+    }
+    
+    // Video is paused (State 2)
+    if (event.data == YT.PlayerState.PAUSED) {
         musicYes.play();
     }
-};
 
-// Logic for when the video finishes
-guitarVid.onended = () => {
-    musicYes.play(); // Resume background music
-    
-    // Enable the Restart button
-    restartBtn.disabled = false;
-    restartBtn.style.opacity = '1';
-    restartBtn.style.cursor = 'pointer';
-    
-    // Add a little pulse to the button to show it's ready
-    restartBtn.classList.add('beating');
-};
+    // Video has ended (State 0)
+    if (event.data == YT.PlayerState.ENDED) {
+        musicYes.play();
+        
+        // Enable the Restart button
+        const restartBtn = document.getElementById('restartBtn');
+        restartBtn.disabled = false;
+        restartBtn.style.opacity = '1';
+        restartBtn.style.cursor = 'pointer';
+        restartBtn.classList.add('beating');
+    }
+}
     </script>
 </body>
 </html>
