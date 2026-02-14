@@ -58,22 +58,24 @@
         .overlay p { color: white; margin-top: 10px; font-size: 1.2rem; }
 
         .card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 40px;
-            border-radius: 30px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-            text-align: center;
-            max-width: 450px;
-            width: 90%;
-            /* Z-INDEX 50: Important for the interwoven effect */
-            z-index: 50;
-            border: 2px solid rgba(255,255,255,0.5);
-            position: relative;
-            transform: scale(0.8);
-            opacity: 0;
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 30px 20px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    text-align: center;
+    
+    /* UPDATED WIDTHS */
+    width: 95%;           /* Uses more of the screen width on mobile */
+    max-width: 550px;     /* Allows it to expand significantly more than before */
+    
+    z-index: 50;
+    border: 2px solid rgba(255,255,255,0.5);
+    position: relative;
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
 
         .card.visible { transform: scale(1); opacity: 1; }
 
